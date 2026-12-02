@@ -1,0 +1,35 @@
+{
+  "name": "outlook-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal Outlook.com Code Mode MCP server on Cloudflare Workers with single-passphrase OAuth 2.1 and Status/Setup UI",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "cf-typegen": "wrangler types"
+  },
+  "cloudflare": {
+    "bindings": {
+      "AUTH_PASSPHRASE": {
+        "description": "Choose a strong passphrase to protect your Status UI, encrypt your Outlook OAuth tokens in KV, and approve MCP clients. Save it in your password manager (e.g., Apple Passwords or 1Password)."
+      }
+    }
+  },
+  "dependencies": {
+    "@cloudflare/codemode": "^0.5.6",
+    "@cloudflare/workers-oauth-provider": "^1.4.0",
+    "@jitl/quickjs-ng-wasmfile-release-sync": "^0.32.0",
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "quickjs-emscripten-core": "^0.32.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261201.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18",
+    "wrangler": "^4.170.0"
+  }
+}

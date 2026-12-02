@@ -1,0 +1,29 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "outlook-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public"
+  ],
+  "rules": [
+    {
+      "type": "CompiledWasm",
+      "globs": ["**/*.wasm"],
+      "fallthrough": true
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "OAUTH_KV"
+    }
+  ]
+  // Optional (Workers Paid plan only):
+  // Uncomment to run Code Mode in Cloudflare Dynamic Workers instead of the built-in QuickJS-WASM sandbox.
+  // "worker_loaders": [
+  //   {
+  //     "binding": "LOADER"
+  //   }
+  // ]
+}

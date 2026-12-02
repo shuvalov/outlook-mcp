@@ -1,0 +1,4 @@
+AUTH_PASSPHRASE=
+
+# Copy this file to .dev.vars and set a strong AUTH_PASSPHRASE before running `npx wrangler dev`.
+# Your Microsoft Entra Client ID and Client Secret are entered and encrypted directly in the Status UI at http://localhost:8787/
